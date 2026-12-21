@@ -4,7 +4,7 @@
 
 `brown_cfd[w]` is a `FreqDist` containing the counts of tokens occurring immediately after `w`.
 
-`brown_cfd[w1][w2]` is the number of times `[w2]` occurs immediately after `[w1]`. Equivalently, it is the count of the bigram `(w1, w2)`.
+`brown_cfd[w1][w2]` is the number of times `w2` occurs immediately after `w1`. Equivalently, it is the count of the bigram `(w1, w2)`.
 
 ### Problem 1b
 
