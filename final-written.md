@@ -1,5 +1,19 @@
 # Final Exam Solution
 
+### Problem 1a
+
+`brown_cfd[w]` is a `FreqDist` containing the counts of tokens occurring immediately after `w`.
+
+`brown_cfd[w1][w2]` is the number of times `[w2]` occurs immediately after `[w1]`. Equivalently, it is the count of the bigram `(w1, w2)`.
+
+### Problem 1b
+
+`brown_char_cfd` is a `ConditionalFreqDist` describing the _character-level_ bigram counts in the Brown corpus. That is, `brown_char_cfd[a][b]` is the number of times the _character_ `b` occurs after the _character_ `a` in the Brown corpus.
+
+There are two differences between `brown_char_cfd` and `brown_cfd`:
+- `brown_cfd` uses the default tokenization of the Brown corpus, where most tokens are words, numbers, or punctuation marks; `brown_char_cfd` treats every character of the Brown corpus as a separate token
+- `brown_char_cfd` is created from the entire Brown corpus, while `brown_cfd` only includes the first 200 tokens of the Brown corpus.
+
 ### Problem 2b
 
 The data on repetitions are as follows.
