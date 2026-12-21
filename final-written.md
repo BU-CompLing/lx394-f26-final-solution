@@ -29,8 +29,6 @@ The Voynich Corpus looks a lot less Zipfian than the _1984_ corpora.
 
 ### Problem 2b
 
-The data on repetitions are as follows.
-
 | Corpus      | # of Repetitions | Length    | % Repetitions |
 |-------------|------------------|-----------|---------------|
 | Brown       | 6,166            | 1,161,192 | 0.531%         |
@@ -84,16 +82,66 @@ In general, character-level frequencies are not very Zipfian in either the Voyni
 
 Sophie calculated these data using the following code:
 ```python
-def entropy(corpus):
-    """ Calculates the conditional character entropy of a corpus """
+# Feel free to write code to help you solve this problem.
+def char_cfd(corpus):
+    """ Gets character-level conditional frequencies """
     chars = " ".join(corpus).lower()
     char_bigrams = nltk.bigrams(chars)
-    cfd = ConditionalFreqDist(char_bigrams)
+    return ConditionalFreqDist(char_bigrams)
+
+    
+def entropy(corpus):
+    """ Calculates the conditional character entropy of a corpus """
+    cfd = char_cfd(corpus)
     return final.cond_entropy(cfd)
 
+
 # Calculate conditional character entropies
-corpus_names = ["Voynich", "1984 (en)", "1984 (hu)"]
-corpora = [voynich.words(), orwell_en, orwell_hu]
 for name, corpus in zip(corpus_names, corpora):
     print(f"{name}: entropy={entropy(corpus):.2f}")
 ```
+
+### Problem 2e
+
+| Brown     | Voynich | _1984_ (en) | _1984_ (hu) |
+|-----------|---------|-------------|-------------|
+| qu: 0.981 | qo: 0.974 | qu: 1.000 | wi: 0.989 |
+| ve: 0.651 | ch: 0.822 | âc: 1.000 | cs: 0.587 |
+| he: 0.479 | sh: 0.634 | ve: 0.729 | ül: 0.575 |
+| ze: 0.444 | dy: 0.536 | ze: 0.578 | ít: 0.471 |
+| ke: 0.335 | ai: 0.460 | ju: 0.547 | xu: 0.440 |
+| ju: 0.317 | he: 0.454 | he: 0.470 | gy: 0.377 |
+| be: 0.308 | pc: 0.433 | be: 0.342 | fe: 0.368 |
+| th: 0.307 | in: 0.430 | th: 0.329 | ha: 0.356 |
+| jo: 0.281 | ii: 0.412 | ke: 0.308 | va: 0.292 |
+| in: 0.259 | fc: 0.364 | in: 0.305 | be: 0.287 |
+
+Sophie calculated these data using the following code:
+
+```python
+from nltk.probability import FreqDist
+
+def most_predictable_bigrams(corpus, n=10):
+    cfd = char_cfd(corpus)
+
+    # Put conditional probabilities into one dict
+    cond_probs = dict()
+    for a in cfd:
+        total = cfd[a].N()
+        cond_probs |= {a + b: c / total for b, c in cfd[a].items()}
+
+    # Filter out non-alphanumeric bigrams
+    cond_probs = FreqDist({k: v for k, v in cond_probs.items() if k.isalpha()})
+    return cond_probs.most_common(n)
+
+
+# Get 10 most predictable bigrams
+for name, corpus in zip(corpus_names, corpora):
+    print(name)
+    print(", ".join(f"{bigram}: {count:.3f}" for bigram, count in
+                    most_predictable_bigrams(corpus)))
+```
+
+### Problem 2f
+
+Of the ten most predictable character-level bigrams in English, only two are digraphs: ⟨qu⟩ and ⟨th⟩. In Hungarian, two are digraphs: ⟨cs⟩ and ⟨gy⟩.
