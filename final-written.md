@@ -144,4 +144,4 @@ for name, corpus in zip(corpus_names, corpora):
 
 ### Problem 2f
 
-Of the ten most predictable character-level bigrams in English, only two are digraphs: ⟨qu⟩ and ⟨th⟩. In Hungarian, two are digraphs: ⟨cs⟩ and ⟨gy⟩.
+Of the ten most predictable character-level bigrams in English, only two are digraphs: ⟨qu⟩ and ⟨th⟩. In Hungarian, two are digraphs: ⟨cs⟩ and ⟨gy⟩. Therefore, it seems that most of the predictable character-level bigrams are _not_ digraphs.
